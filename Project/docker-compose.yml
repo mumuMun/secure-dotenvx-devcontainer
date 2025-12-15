@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /project/app
+    volumes:
+      - .:/project              # Project/ 全体をマウント（secrets は含まない）
+      - ../bin:/home/node/.local/bin:ro  # ラッパーを PATH 先頭に差し込む
+    environment:
+      - DOTENV_PRIVATE_KEY      # 値はホストの環境変数から渡される
+    tty: true
+    stdin_open: true

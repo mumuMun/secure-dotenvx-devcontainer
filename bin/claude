@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Adjust the real binary path as needed.
+REAL_CLAUDE="/home/node/.npm-global/bin/claude"
+
+args=()
+while IFS= read -r v; do
+  args+=("-u" "$v")
+done < <(compgen -e DOTENV_PRIVATE_KEY_)
+
+exec env "${args[@]}" "$REAL_CLAUDE" "$@"

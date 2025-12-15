@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Adjust the real binary path as needed.
+REAL_CODEX="/home/node/.npm-global/bin/codex"
+
+args=()
+while IFS= read -r v; do
+  args+=("-u" "$v")
+done < <(compgen -e DOTENV_PRIVATE_KEY_)
+
+exec env "${args[@]}" "$REAL_CODEX" "$@"

@@ -1,0 +1,10 @@
+{
+  "name": "secure-dotenvx-example",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "app",
+  "workspaceFolder": "/project",
+  "containerEnv": {
+    "DOTENV_PRIVATE_KEY": "${localEnv:DOTENV_PRIVATE_KEY}"
+  },
+  "postCreateCommand": "cd /project/app && npm i --no-audit --no-fund || true"
+}
