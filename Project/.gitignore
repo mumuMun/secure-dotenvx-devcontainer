@@ -1,9 +1,7 @@
 node_modules
 npm-debug.log*
 .DS_Store
-.env
-.env.*
-secrets/.env.keys
+.env.keys
 .project-local
 .direnv
 dist
